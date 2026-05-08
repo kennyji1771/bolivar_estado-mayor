@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Módulo: El Estado Mayor Libertador – Orígenes, evolución y legado</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231e3a8a'/%3E%3Cpath fill='%2300ff9d' d='M50 25 L65 45 L55 45 L55 65 L45 65 L45 45 L35 45 Z'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2ff;
+            color: #0b1e33;
+            line-height: 1.5;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark-mode {
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+        body.dark-mode .sidebar,
+        body.dark-mode .content-area,
+        body.dark-mode .intro-block,
+        body.dark-mode .header {
+            background: #1e293b;
+            border-color: #334155;
+        }
+        body.dark-mode .tree .tema-item:hover {
+            background: #334155;
+        }
+        body.dark-mode .tree summary {
+            color: #60a5fa;
+        }
+        body.dark-mode .modal-content {
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+        }
+        .header {
+            background: linear-gradient(135deg, #0f2b4b, #1e4b6a, #00b4d8);
+            border-radius: 2rem 2rem 1rem 1rem;
+            padding: 2rem 2rem 1.5rem;
+            margin-bottom: 2.5rem;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #a0f0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .nav button {
+            color: #fff;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 3rem;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav button:hover {
+            background: white;
+            color: #0f2b4b;
+        }
+        .intro-block {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #c7d2fe;
+        }
+        .main-layout {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+        .sidebar {
+            width: 320px;
+            background: white;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            height: fit-content;
+        }
+        .content-area {
+            flex: 1;
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+        .tree {
+            list-style: none;
+            padding-left: 0;
+        }
+        .tree details {
+            margin-left: 0.5rem;
+        }
+        .tree summary {
+            font-weight: 600;
+            color: #1e4b6a;
+            cursor: pointer;
+            padding: 0.3rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .tree .tema-item {
+            padding-left: 1.8rem;
+            margin: 0.3rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .tree .tema-item.completado {
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+        .tree .tema-item:hover {
+            background: #eef2ff;
+            border-radius: 1rem;
+        }
+        .completado-badge {
+            color: #10b981;
+        }
+        .btn-completar {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-weight: 500;
+            margin-top: 1.5rem;
+        }
+        .arbol-resumen {
+            background: #f0f9f4;
+            padding: 1rem;
+            border-radius: 1rem;
+            font-family: monospace;
+            white-space: pre-wrap;
+            margin: 1rem 0;
+        }
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 1.5rem;
+            background: #1e4b6a;
+            color: white;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+        }
+        .toast-success {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #10b981;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            display: flex;
+            gap: 8px;
+            z-index: 1000;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 300;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 2rem;
+            max-width: 90%;
+            width: 500px;
+            padding: 2rem;
+            position: relative;
+            text-align: center;
+        }
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 100%;
+            }
+        }
+        .footer-note {
+            text-align: center;
+            margin-top: 2rem;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        .credits-text strong {
+            color: #1e4b6a;
+        }
+        body.dark-mode .credits-text strong {
+            color: #60a5fa;
+        }
+    </style>
+</head>
+<body>
+<div class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'});"><i class="fas fa-arrow-up"></i></div>
+<div class="container">
+    <header class="header">
+        <div class="logo">
+            <h1>🏛️ Estado Mayor Libertador<br><span style="font-size:1rem;">Orígenes, evolución y legado</span></h1>
+        </div>
+        <nav class="nav">
+            <button id="darkModeToggle"><i class="fas fa-moon"></i> Modo oscuro</button>
+            <button id="resetProgressBtn"><i class="fas fa-undo-alt"></i> Reiniciar progreso</button>
+            <button id="creditsBtn"><i class="fas fa-star"></i> Créditos</button>
+        </nav>
+    </header>
+
+    <div class="intro-block">
+        <h2><i class="fas fa-flag-checkered"></i> Módulo: El Estado Mayor Libertador – Orígenes, evolución y legado</h2>
+        <p><strong>Objetivo general:</strong> Comprender el origen, desarrollo e importancia del Estado Mayor en las campañas independentistas, con énfasis en la figura de Simón Bolívar y los decretos que organizaron este cuerpo técnico-militar.</p>
+        <ul style="margin-top:0.5rem; margin-left:1.5rem;">
+            <li>Identificar las fuentes históricas que inspiraron la creación del Estado Mayor en el ejército libertador.</li>
+            <li>Analizar la evolución desde los «cuarteles maestres» hasta los «estados mayores divisionarios».</li>
+            <li>Evaluar las dificultades y logros de la implementación del Estado Mayor durante la guerra de Independencia.</li>
+            <li>Reflexionar sobre el papel del Estado Mayor en la estrategia militar de Bolívar en comparación con otros líderes como Napoleón.</li>
+        </ul>
+    </div>
+
+    <div class="main-layout">
+        <div class="sidebar">
+            <h3><i class="fas fa-sitemap"></i> Índice del módulo</h3>
+            <div id="arbolNavegacion"></div>
+        </div>
+        <div class="content-area">
+            <div id="contenidoTema"></div>
+            <button id="btnCompletarTema" class="btn-completar" style="display: none;">✓ Marcar como completado</button>
+        </div>
+    </div>
+    <div class="footer-note">
+        ⚡ Curso basado en la investigación del coronel (R) Leonidas Flórez Álvarez<br>
+        <span style="font-size:0.8rem;">Desarrollo técnico por Gerard Sieveres · Modelo de aprendizaje autogestionado</span>
+    </div>
+</div>
+
+<!-- Modal de créditos -->
+<div id="creditsModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" id="closeModalBtn">&times;</span>
+        <i class="fas fa-scroll" style="font-size: 3rem; color: #1e4b6a;"></i>
+        <h2>Autoría y desarrollo</h2>
+        <div class="credits-text">
+            <p><strong>📜 Contenido histórico basado en:</strong><br>
+            Coronel (R) Leonidas Flórez Álvarez<br>
+            Ensayo original: "El Estado Mayor Libertador – Orígenes, evolución y legado".</p>
+            <p><strong>💻 Diseño y estructura pedagógica:</strong><br>
+            Gerard Sieveres<br>
+            Experto en modelos de aprendizaje y tecnología social.</p>
+            <p><strong>🎯 Propósito:</strong><br>
+            Difundir el conocimiento sobre la organización militar independentista y su vigencia en el pensamiento estratégico latinoamericano.</p>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast-success" style="display: none;"><i class="fas fa-check-circle"></i> <span id="toastMsg"></span></div>
+
+<script>
+    // ========== ESTRUCTURA COMPLETA DEL CURSO ==========
+    const estructuraCurso = {
+        "trayectos": [
+            {
+                "titulo": "El Estado Mayor Libertador",
+                "semestres": [
+                    {
+                        "titulo": "Módulo único",
+                        "clases": [
+                            {
+                                "id": "clase_principal",
+                                "titulo": "Evolución del Estado Mayor en la independencia",
+                                "descripcion": "Orígenes, decretos bolivarianos y reflexión estratégica.",
+                                "temas": [
+                                    {
+                                        "id": "t1",
+                                        "titulo": "1. Descubrimiento de una obra fundamental",
+                                        "contenido": {
+                                            "texto": "El coronel (R) Leonidas Flórez Álvarez, al escribir su primer ensayo histórico, halló en la Biblioteca Nacional un folleto curioso: la traducción al español del <em>Manual de los Ayudantes y Empleados de los Estados Mayores Divisionarios</em>, realizada por el prócer Liborio Mejía en 1816. Mejía, vicepresidente con solo 24 años en momentos críticos de la patria, tradujo la obra del francés. El autor original explicaba cómo, tras consultar al general Doncelot en 1793 sobre preceptos para el servicio de Estado Mayor, recibió como respuesta que no existía teoría escrita, solo la práctica; luego de años de observación, reunió sus propias reglas en dicho manual."
+                                        },
+                                        "consideraciones": [
+                                            "La traducción de Liborio Mejía circuló antes del decreto de Bolívar.",
+                                            "La obra de Thiebault fue base para la organización técnica del ejército libertador."
+                                        ],
+                                        "resumenArbol": "DESCUBRIMIENTO\n├── Folleto: Manual de Ayudantes (traducción 1816)\n├── Autor original: Thiebault (consultado a Doncelot 1793)\n├── Liborio Mejía (prócer de 24 años)\n└── De la práctica a la teoría escrita"
+                                    },
+                                    {
+                                        "id": "t2",
+                                        "titulo": "2. Antecedentes europeos del Estado Mayor",
+                                        "contenido": {
+                                            "texto": "Antes de la independencia, los generales tenían colaboradores llamados <strong>cuarteles maestres</strong> (de «maestros que reparten los cuarteles»), encargados de alojar tropas y organizar marchas. En 1595, la obra <em>Teoría y Práctica de la Guerra</em> ya establecía disposiciones para aclarar sus funciones. En el ejército español, los <strong>adalides</strong> cumplieron tareas similares; las reales ordenanzas de 1728 destacaron su importancia para marchas, campamentos, convoyes y forrajes, exigiendo conocimientos de ingeniería. En Francia, bajo Luis XIII se crearon los <strong>Mariscales de Batalla</strong>; luego los <strong>Mayores Generales</strong> y, con Luis XIV, los <strong>Mariscales de Logis</strong>. El aumento de efectivos llevó a dividir el ejército en divisiones, creando los <strong>estados mayores divisionarios</strong>. Una ley de la Asamblea Nacional del 29 de octubre de 1790 reemplazó a los mayores de infantería, dragones y caballería por <strong>ayudantes generales</strong>; posteriormente, el 14 de Germinal, se encomendó esta función a oficiales subalternos."
+                                        },
+                                        "consideraciones": [
+                                            "Los cuarteles maestres eran predecesores logísticos del Estado Mayor.",
+                                            "Francia y España aportaron modelos organizativos usados en América."
+                                        ],
+                                        "resumenArbol": "ANTECEDENTES\n├── Cuarteles maestres (alojamiento, marchas)\n├── Adalides (ejército español)\n├── Francia: Mariscales de batalla → Mayores generales → Divisionarios\n└── Ley de 1790: Ayudantes generales"
+                                    },
+                                    {
+                                        "id": "t3",
+                                        "titulo": "3. Primeros pasos en la independencia hispanoamericana",
+                                        "contenido": {
+                                            "texto": "En Venezuela y Nueva Granada, los cuarteles maestres funcionaron hasta 1817. En la expedición de Miranda (1806), el general W. Armstrong actuó como cuartel maestre. En la Campaña del Sur del general Nariño, oficiales extranjeros como Manuel Serviés, Alejandro Maculay y otros cumplieron funciones similares. Destacó el hispano general José Ramón de Leiva, instructor de artillería. El 30 de noviembre de 1814, en Tunja, Bolívar decretó una organización que no era aún un verdadero Estado Mayor, sino un comando general con servicios anexos (Ministerio de Hacienda, Justicia, etc.). El general Francisco Javier Vergara y Velasco señala que hasta 1817 no se halla una huella de buen servicio de Estado Mayor."
+                                        },
+                                        "consideraciones": [
+                                            "Oficiales extranjeros fueron pioneros en funciones de Estado Mayor.",
+                                            "El decreto de 1814 era todavía primitivo."
+                                        ],
+                                        "resumenArbol": "PRIMEROS PASOS\n├── Cuarteles maestres hasta 1817\n├── Miranda (1806): W. Armstrong\n├── Nariño: Serviés, Maculay\n├── Decreto Tunja (1814): comando general + anexos\n└── Vergara: «No hay huella de buen Estado Mayor hasta 1817»"
+                                    },
+                                    {
+                                        "id": "t4",
+                                        "titulo": "4. El decreto de Bolívar del 24 de septiembre de 1817",
+                                        "contenido": {
+                                            "texto": "<strong>Bolívar reconoció la utilidad del Estado Mayor y, mediante decreto, creó un Estado Mayor General</strong>, suprimiendo las plazas de mayores generales y cuarteles maestres. El decreto declaró reglamentario el manual de Thiebault (publicado en francés en 1813). Es notable que la traducción de Liborio Mejía ya circulaba y probablemente inspiró a Bolívar.<br><br><strong>Artículos principales:</strong><br>1. Se crea un Estado Mayor General para dirección y organización de los ejércitos.<br>2. Todas las funciones anteriores pasan al Estado Mayor General, según el manual de Thiebault.<br>3. Al frente: un general de división o brigada; un subjefe (coronel); cuatro ayudantes generales (coroneles), cuatro tenientes coroneles y cuatro adjuntos (capitanes).<br>4. En cada división activa, un jefe de Estado Mayor divisionario, con adjuntos propuestos por él.<br>5. Los jefes y oficiales del Estado Mayor General harán carrera y ascenderán por rigurosa antigüedad.<br>6. Se deroga todo lo contrario en ordenanzas anteriores.<br><br><strong>Dificultad:</strong> falta de personal versado. Bolívar nombró al aventurero francés Decoudray Holstein como jefe de Estado Mayor, quien conspiró contra él. Luego asumieron Santiago Mariño (jefe) y Carlos Soublette (subjefe), pero los jefes orientales no fueron obedientes. Finalmente, Carlos Manuel Piar, con 250 oficiales, organizó tropas en Guayana y logró victorias (San Félix, Juncal), aunque cayó en Angostura el 16 de octubre de 1817."
+                                        },
+                                        "consideraciones": [
+                                            "El decreto de 1817 es pionero en Hispanoamérica.",
+                                            "La falta de oficiales capacitados limitó su aplicación inmediata.",
+                                            "La conspiración de Decoudray muestra los riesgos de depender de extranjeros."
+                                        ],
+                                        "resumenArbol": "DECRETO 24/09/1817\n├── Suprime mayores generales y cuarteles maestres\n├── Declara reglamentario el manual de Thiebault\n├── Estructura: jefe, subjefe, ayudantes, adjuntos\n├── Cada división: jefe de Estado Mayor divisionario\n├── Carrera por antigüedad\n├── Problema: falta personal idóneo\n└── Piar triunfa en Guayana pero es ajusticiado"
+                                    },
+                                    {
+                                        "id": "t5",
+                                        "titulo": "5. El genio militar frente al Estado Mayor",
+                                        "contenido": {
+                                            "texto": "Tanto Napoleón como Bolívar poseían una voluntad y capacidad de mando tales que no dependían de los consejos de los Estados Mayores; estos les servían para ejecutar tareas ya delineadas (p.ej., Austerlitz). Bolívar, con pequeños efectivos, necesitaba celeridad más que complejos mecanismos de planificación. Sus grandes iniciativas (Decreto de Guerra a Muerte, invasión a Nueva Granada, marcha por Pisba, batalla de Bomboná) no requerían un Estado Mayor desarrollado, sino una voluntad ardiente y asunción de riesgos. El mismo Sucre, en 1818, pidió con urgencia un oficial de Estado Mayor porque él y sus oficiales desconocían esos servicios."
+                                        },
+                                        "consideraciones": [
+                                            "La genialidad estratégica a veces prescinde de la burocracia militar.",
+                                            "Sin embargo, la profesionalización del Estado Mayor fue indispensable después.",
+                                            "Sucre reconoció la carencia y demandó formación."
+                                        ],
+                                        "resumenArbol": "GENIO MILITAR\n├── Napoleón y Bolívar: mandos carismáticos\n├── Estado Mayor como ejecutor, no como consejero\n├── Celeridad en campañas de pocos efectivos\n├── Ejemplos: Guerra a Muerte, Pisba, Bomboná\n└── Sucre (1818): «Urge oficial de Estado Mayor»"
+                                    },
+                                    {
+                                        "id": "t6",
+                                        "titulo": "6. Legado y reflexión final",
+                                        "contenido": {
+                                            "texto": "En 1911, una misión de oficiales chilenos (coroneles Francisco J. Díaz y Pedro Charpin) organizó el moderno Estado Mayor en Chile, con cinco departamentos y atribuciones similares a las del Estado Mayor de Bolívar. El autor halló un artículo en inglés («National Service and International Military Digest») que mencionaba el tema, y el único que le causó sonrisa fue el que aparecía firmado por el capitán Leonidas Flórez Álvarez (del ejército de Bolivia), es decir, él mismo.<br><br><strong>Preguntas para debate:</strong><br>- ¿Por qué Bolívar declaró reglamentario un manual extranjero aún no traducido oficialmente al español?<br>- ¿Qué papel jugaron los oficiales extranjeros en la conformación del Estado Mayor independentista?<br>- ¿Cómo influyó la falta de una tradición de Estado Mayor en las derrotas iniciales?<br>- ¿Es posible conciliar el liderazgo carismático con una estructura técnico-burocrática?"
+                                        },
+                                        "consideraciones": [
+                                            "El legado bolivariano inspiró la organización militar chilena de 1911.",
+                                            "La tensión entre genio individual y organización sigue vigente.",
+                                            "La profesionalización del Estado Mayor es indispensable en los ejércitos modernos."
+                                        ],
+                                        "resumenArbol": "LEGADO Y REFLEXIÓN\n├── Misión chilena 1911 → Estado Mayor moderno (5 deptos.)\n├── Similitudes con el decreto de Bolívar\n├── Anécdota: el autor se encuentra a sí mismo en un artículo inglés\n└── Debate: carisma vs. burocracia técnica"
+                                    },
+                                    {
+                                        "id": "t7",
+                                        "titulo": "Bibliografía utilizada",
+                                        "contenido": {
+                                            "texto": "• Memorias de O’Leary (tomo XVI)<br>• Memorias del General J. H. López<br>• Manual de los Ayudantes y Empleados de los Estados Mayores (Thiebault)<br>• Reglamento de los Estados Mayores por el General Santander (tomos XV y Ley orgánica de 1821)<br>• <em>Vida de Bolívar</em> por Larrazábal<br>• Reglamento del ejército español de 1818 (General Vergara y Velasco)<br>• Memorial del Estado Mayor (1919)"
+                                        },
+                                        "consideraciones": [
+                                            "Fuentes primarias y secundarias del siglo XIX y principios del XX.",
+                                            "Se recomienda consultar los tomos originales para profundizar."
+                                        ],
+                                        "resumenArbol": "BIBLIOGRAFÍA\n├── O’Leary, López, Larrazábal\n├── Thiebault (manual reglamentario)\n├── Reglamentos de Santander (1821)\n├── Reglamento español 1818 (Vergara)\n└── Memorial del Estado Mayor (1919)"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    };
+
+    // ========== LÓGICA DE PROGRESO (localStorage) ==========
+    let progresoUsuario = {};
+    let temaSeleccionado = null;
+
+    function mostrarToast(mensaje) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMsg').innerText = mensaje;
+        toast.style.display = 'flex';
+        setTimeout(() => toast.style.display = 'none', 3000);
+    }
+
+    function guardarProgreso() {
+        localStorage.setItem('progreso_estado_mayor', JSON.stringify(progresoUsuario));
+    }
+
+    function cargarProgreso() {
+        const guardado = localStorage.getItem('progreso_estado_mayor');
+        if (guardado) progresoUsuario = JSON.parse(guardado);
+    }
+
+    function marcarTemaCompletado(tema) {
+        if (progresoUsuario[tema.id]) {
+            mostrarToast('Ya marcaste este tema como completado');
+            return;
+        }
+        progresoUsuario[tema.id] = true;
+        guardarProgreso();
+        mostrarToast(`✅ "${tema.titulo}" completado`);
+        const li = document.querySelector(`.tema-item[data-id="${tema.id}"]`);
+        if (li) {
+            li.querySelector('i').className = 'fas fa-check-circle completado-badge';
+            li.classList.add('completado');
+        }
+        document.getElementById('btnCompletarTema').style.display = 'none';
+    }
+
+    function construirArbol() {
+        const contenedor = document.getElementById('arbolNavegacion');
+        contenedor.innerHTML = '';
+        const trayecto = estructuraCurso.trayectos[0];
+        const ulGlobal = document.createElement('ul');
+        ulGlobal.className = 'tree';
+        trayecto.semestres.forEach(semestre => {
+            const liSem = document.createElement('li');
+            const detailsSem = document.createElement('details');
+            detailsSem.open = true;
+            const summarySem = document.createElement('summary');
+            summarySem.innerHTML = `<i class="fas fa-layer-group"></i> ${semestre.titulo}`;
+            detailsSem.appendChild(summarySem);
+            const ulClases = document.createElement('ul');
+            semestre.clases.forEach(clase => {
+                const liClase = document.createElement('li');
+                const detailsClase = document.createElement('details');
+                detailsClase.open = true;
+                const summaryClase = document.createElement('summary');
+                summaryClase.innerHTML = `<i class="fas fa-chalkboard"></i> ${clase.titulo}`;
+                detailsClase.appendChild(summaryClase);
+                const ulTemas = document.createElement('ul');
+                clase.temas.forEach(tema => {
+                    const liTema = document.createElement('li');
+                    liTema.className = 'tema-item';
+                    liTema.setAttribute('data-id', tema.id);
+                    const icon = document.createElement('i');
+                    icon.className = progresoUsuario[tema.id] ? 'fas fa-check-circle completado-badge' : 'far fa-circle';
+                    const span = document.createElement('span');
+                    span.textContent = tema.titulo;
+                    liTema.appendChild(icon);
+                    liTema.appendChild(span);
+                    liTema.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        mostrarTema(tema, clase, semestre);
+                    });
+                    ulTemas.appendChild(liTema);
+                });
+                detailsClase.appendChild(ulTemas);
+                liClase.appendChild(detailsClase);
+                ulClases.appendChild(liClase);
+            });
+            detailsSem.appendChild(ulClases);
+            liSem.appendChild(detailsSem);
+            ulGlobal.appendChild(liSem);
+        });
+        contenedor.appendChild(ulGlobal);
+    }
+
+    function mostrarTema(tema, clase, semestre) {
+        temaSeleccionado = tema;
+        const container = document.getElementById('contenidoTema');
+        let html = `<h2>${tema.titulo}</h2>`;
+        if (clase.descripcion) html += `<p><em>📖 ${clase.descripcion}</em></p>`;
+        html += `<div>${tema.contenido.texto.replace(/\n/g, '<br>')}</div>`;
+        if (tema.consideraciones && tema.consideraciones.length) {
+            html += `<h3>📌 Puntos clave</h3><ul>${tema.consideraciones.map(c => `<li>${c}</li>`).join('')}</ul>`;
+        }
+        if (tema.resumenArbol) {
+            html += `<div class="arbol-resumen"><pre>${tema.resumenArbol}</pre></div>`;
+        }
+        container.innerHTML = html;
+        const btn = document.getElementById('btnCompletarTema');
+        if (progresoUsuario[tema.id]) {
+            btn.style.display = 'none';
+        } else {
+            btn.style.display = 'block';
+            btn.onclick = () => marcarTemaCompletado(tema);
+        }
+    }
+
+    function resetProgreso() {
+        if (confirm('¿Borrar todo tu progreso? Los temas volverán a aparecer como no completados.')) {
+            progresoUsuario = {};
+            guardarProgreso();
+            construirArbol();
+            const primerTema = estructuraCurso.trayectos[0].semestres[0].clases[0].temas[0];
+            mostrarTema(primerTema, estructuraCurso.trayectos[0].semestres[0].clases[0], estructuraCurso.trayectos[0].semestres[0]);
+            mostrarToast('Progreso reiniciado');
+        }
+    }
+
+    function initDarkMode() {
+        const dark = localStorage.getItem('darkModeEstadoMayor') === 'true';
+        if (dark) document.body.classList.add('dark-mode');
+        const btn = document.getElementById('darkModeToggle');
+        btn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkModeEstadoMayor', isDark);
+            btn.innerHTML = isDark ? '<i class="fas fa-sun"></i> Modo claro' : '<i class="fas fa-moon"></i> Modo oscuro';
+        });
+        btn.innerHTML = dark ? '<i class="fas fa-sun"></i> Modo claro' : '<i class="fas fa-moon"></i> Modo oscuro';
+    }
+
+    function initCreditsModal() {
+        const modal = document.getElementById('creditsModal');
+        const btn = document.getElementById('creditsBtn');
+        const span = document.getElementById('closeModalBtn');
+        btn.onclick = () => modal.classList.add('active');
+        span.onclick = () => modal.classList.remove('active');
+        window.onclick = (e) => { if (e.target === modal) modal.classList.remove('active'); };
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        initDarkMode();
+        initCreditsModal();
+        cargarProgreso();
+        construirArbol();
+        const primeraClase = estructuraCurso.trayectos[0].semestres[0].clases[0];
+        const primerTema = primeraClase.temas[0];
+        mostrarTema(primerTema, primeraClase, estructuraCurso.trayectos[0].semestres[0]);
+        document.getElementById('resetProgressBtn').addEventListener('click', resetProgreso);
+    });
+</script>
+</body>
+</html>
